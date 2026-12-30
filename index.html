@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d0b18">
+<meta name="description" content="مفاجأة صغيرة بمناسبة السنة الجديدة.">
+<title>إلى مزتي | 2027 ♥</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="monogram" href="#top" aria-label="البداية"><span>M</span><span class="small-heart">♥</span><span>S</span></a>
+  <nav aria-label="أجزاء الموقع"><a href="#story">حكايتنا</a><a href="#letter">رسالتي</a><a href="#memory">ذكرياتنا</a></nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="orbit-art" aria-hidden="true">
+        <div class="planet-glow"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orbit orbit-c"></div><div class="hemisphere"></div>
+        <span class="orbital-dot dot-one"></span><span class="orbital-dot dot-two"></span><span class="orbital-dot dot-three"></span>
+        <div class="heart-gem">♥</div><div class="year">2027</div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">31 DECEMBER 2026</p>
+        <h1 id="hero-title">إلى <span>مزتي،</span><br>شهد.</h1>
+        <p class="lead">قبل ما نبدأ سنة جديدة، حبيت أفكّرك بأحلى حاجة حصلتلي في السنة دي... إنتي.</p>
+        <a class="primary" href="#story">افتحي حكايتنا <span aria-hidden="true">♥</span></a>
+        <p class="signature">من مروان، بحب.</p>
+      </div>
+    </div>
+    <a href="#story" class="scroll-note" aria-label="انتقلي إلى الحكاية">اكتشفي اللي جاي <span aria-hidden="true">⌄</span></a>
+  </section>
+  <section class="section story" id="story">
+    <div class="section-heading">
+      <p class="eyebrow">OUR START</p>
+      <h2>كل حاجة بدأت بكلمة.</h2>
+      <p>يوم 30 ديسمبر 2025، أول يوم كلمتك فيه. ومن يومها بدأت حكاية مكنتش عايزها تخلص.</p>
+    </div>
+    <div class="story-panel reveal">
+      <div class="date-block"><span>30</span><div>DEC<br><strong>2025</strong></div></div>
+      <div class="time-block">
+        <p>بقالنا قد إيه من أول كلمة؟</p>
+        <div class="counter" aria-label="المدة منذ أول يوم كلام">
+          <div><strong id="days">—</strong><span>يوم</span></div>
+          <div><strong id="hours">—</strong><span>ساعة</span></div>
+          <div><strong id="minutes">—</strong><span>دقيقة</span></div>
+          <div><strong id="seconds">—</strong><span>ثانية</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="story-caption reveal"><span class="small-heart">♥</span><div><strong>وست شهور مع بعض.</strong><p>ست شهور من الحكاية، ولسه عايز أعيش معاكي حكايات كتير.</p></div></div>
+  </section>
+  <section class="section letter-section" id="letter">
+    <div class="section-heading">
+      <p class="eyebrow">A LETTER FOR YOU</p>
+      <h2>كلام من قلبي لقلبك.</h2>
+      <p>في كلام مش عايز أقوله لأي حد غيرك.</p>
+    </div>
+    <div class="letter-stage reveal">
+      <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letter-paper" aria-label="افتحي الرسالة">
+        <span class="envelope-paper"><span>إلى مزتي</span><small>من مروان ♥</small></span>
+        <span class="envelope-front"></span><span class="envelope-flap"></span><span class="seal">♥</span>
+        <span class="envelope-hint">دوسي على الظرف</span>
+      </button>
+      <article id="letter-paper" class="letter-paper" hidden>
+        <p class="letter-salutation">يا مزتي،</p>
+        <p>حبيت أول كل سنة وإنتي طيبة مني ليكي وإحنا مع بعض تبقى مختلفة. من يوم ما كلمتك، وإنتي بقيتي واحدة من أحلى الحاجات اللي حصلتلي، وكل ما بشوف ضحكتك بحس إني عايز أشوفها أكتر.</p>
+        <p>بجد أنا مبسوط إننا بنقفل السنة وإحنا مع بعض، ومبسوط أكتر إننا هنبدأ سنة جديدة سوا. يمكن معرفش السنة الجديدة مخبيالنا إيه، بس اللي أعرفه إن نفسي نفضل نضحك ونحكي ونعمل ذكريات أكتر وأكتر مع بعض.</p>
+        <p>كل سنة وإنتي طيبة يا شهد، كل سنة وإنتي مزتي، وكل سنة وإنتي قريبة من قلبي. بحبك. ❤️</p>
+        <p class="letter-end">مروان</p>
+        <button class="quiet-btn" id="close-letter" type="button">اقفلي الرسالة</button>
+      </article>
+    </div>
+  </section>
+  <section class="section reasons-section" id="reasons">
+    <div class="section-heading">
+      <p class="eyebrow">SIX MONTHS, SIX LITTLE THINGS</p>
+      <h2>ست حاجات بحبها فيكي.</h2>
+      <p>لمسي كل قلب، واكتشفي فيه إيه.</p>
+    </div>
+    <div class="reasons-grid reveal" id="reasons-grid"></div>
+    <p class="reason-progress" id="reason-progress" aria-live="polite">اكتشفتي 0 من 6 قلوب</p>
+  </section>
+  <section class="section memory-section" id="memory">
+    <div class="memory-grid">
+      <div class="memory-copy">
+        <p class="eyebrow">A MOMENT WITH YOU</p>
+        <h2>صورة واحدة،<br><span>وحكاية كاملة.</span></h2>
+        <p>في صور مهما عدّى عليها وقت، بتفضل ليها مكان مخصوص في القلب. دي واحدة منهم.</p>
+        <button type="button" id="photo-reveal" class="primary" aria-expanded="false" aria-controls="photo-frame">شوفي ذكرياتنا <span aria-hidden="true">♥</span></button>
+      </div>
+      <div class="photo-stage reveal">
+        <div class="photo-frame" id="photo-frame">
+          <div class="photo-image">
+            <img src="assets/our-memory.jpeg" alt="شهد ومروان مع بعض" width="1152" height="1536" loading="lazy">
+            <div class="photo-cover"><span>♥</span><strong>حاجة مننا لينا.</strong><small>لسه فيه مفاجأة هنا</small></div>
+          </div>
+          <div class="photo-caption"><span>Me &amp; You</span><span>♥</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section finale" id="finale">
+    <div class="finale-inner reveal">
+      <p class="eyebrow">HERE'S TO US</p>
+      <div class="final-year" aria-hidden="true">2027<span>♥</span></div>
+      <h2>سنة جديدة، وإنتي معايا.</h2>
+      <p>نفسي السنة دي تبقى مليانة ضحك وذكريات وأيام حلوة لينا إحنا الاتنين.</p>
+      <div class="new-year-count" id="new-year-count" aria-live="off"></div>
+      <button id="celebrate" type="button" class="primary">ابدئي السنة معايا <span aria-hidden="true">♥</span></button>
+      <p class="final-message" id="final-message" hidden tabindex="-1">Happy New Year, يا مزتي.<br><strong>بحبك يا شهد ❤️</strong></p>
+    </div>
+  </section>
+</main>
+<footer><span>M ♥ S</span><p>اتعملت بحب، ليكي إنتي وبس.</p><a href="#top">نرجع للبداية</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
