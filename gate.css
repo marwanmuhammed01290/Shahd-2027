@@ -1,0 +1,87 @@
+/* Romantic countdown, shown before the main gift. */
+#gift-content[hidden],#gift-gate[hidden]{display:none!important}
+.gift-gate{
+ min-height:100svh;position:relative;isolation:isolate;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;background:
+ radial-gradient(ellipse at 14% 38%,#74415e46,transparent 45%),
+ radial-gradient(ellipse at 85% 8%,#5c284a55,transparent 48%),
+ linear-gradient(140deg,#1a0c19,#210c1e 50%,#120a15);
+ padding:clamp(54px,8vh,90px) clamp(23px,6vw,100px) 38px
+}
+.gate-brand{position:absolute;top:25px;inset-inline-start:clamp(23px,6vw,100px);font:600 22px Georgia,serif;letter-spacing:.11em;direction:ltr;color:#f8e1d9}
+.gate-brand>span{color:#f59bbb;font-size:16px}
+.gate-inner{width:100%;max-width:1130px;display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(36px,6vw,90px);align-items:center;direction:ltr}
+.gate-copy{direction:rtl;text-align:right;z-index:2;max-width:560px;justify-self:center;animation:gate-enter .9s ease-out both}
+.gate-date{font:600 clamp(10px,1vw,13px)/1.6 Arial,sans-serif;letter-spacing:.17em;color:#e5a6b9;direction:ltr;text-align:right;margin:0 0 21px}
+.gate-date span{color:#ff84ac;margin:0 8px}
+.gate-copy h1{font-size:clamp(49px,6.7vw,94px);line-height:1.14;letter-spacing:-.06em;margin:0 0 24px;font-weight:700;color:#fff4ef}
+.gate-copy h1 span{color:#ff9bb6}
+.gate-note{color:#ddc1d4;font-size:clamp(18px,2vw,23px);line-height:1.9;max-width:530px;margin:0 0 27px}
+.gate-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;direction:rtl}
+.gate-countdown>div{display:flex;align-items:center;flex-direction:column;gap:9px;padding:17px 5px 15px;border-radius:16px;background:#f6b4d112;border:1px solid #f8b8cf2a;box-shadow:inset 0 0 22px #c971a011}
+.gate-countdown strong{color:#fff0ed;font:400 clamp(30px,4.6vw,53px)/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.gate-countdown span{font-size:14px;color:#d7a6be}
+.gate-status{font-size:14px;color:#d7a3b8;line-height:1.65;margin:16px 0 22px}
+.gate-button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:17px;min-height:54px;padding:15px 29px;background:linear-gradient(130deg,#ffb3c4,#df6a91);border-radius:100px;color:#3d1730;font-size:17px;font-weight:700;box-shadow:0 12px 40px #ce5a8850;transition:transform .2s,box-shadow .2s}
+.gate-button:disabled{cursor:not-allowed;background:#522a46;color:#ddb0c9;box-shadow:inset 0 0 0 1px #ed91b13d}
+.gate-button:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 13px 50px #d76d99a3}
+.gate-button span{color:inherit;font-size:19px;}
+.gate-signature{margin:18px 0 0;color:#c5a9bd;font-size:15px;font-style:italic}
+.gate-art{position:relative;justify-self:center;height:clamp(355px,40vw,520px);width:100%;max-width:490px;display:flex;align-items:center;justify-content:center;direction:ltr;animation:gate-enter .9s ease-out both}
+.bouquet-halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ff91b936 0,#ff91b918 35%,transparent 67%);filter:blur(12px);animation:halo-breathe 6s ease-in-out infinite}
+.bouquet{position:relative;width:100%;height:94%;perspective:800px;filter:drop-shadow(0 16px 27px #14040e66);transform-origin:50% 92%;animation:bouquet-sway 6s ease-in-out infinite}
+.bouquet-wrap{position:absolute;width:55%;height:47%;left:22.5%;bottom:5%;background:linear-gradient(110deg,#dab0b06e 0,#f5c8c087 41%,#e89bb876 64%,#b9758c77 100%);clip-path:polygon(0 0,50% 22%,100% 0,66% 100%,34% 100%);transform:rotate(-1deg);border-radius:6px;z-index:2}
+.gift-flower{position:absolute;bottom:15%;left:50%;width:24%;height:68%;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--tilt,0deg));z-index:3}
+.flower-1{--tilt:-34deg;--flower-scale:.85;--petal-a:#fdb0bf;--petal-b:#d74c77;--petal-c:#842e57;left:44%;height:65%;z-index:2}
+.flower-2{--tilt:-18deg;--flower-scale:1.03;--petal-a:#ffbfca;--petal-b:#e9638d;--petal-c:#a93665;left:47%;height:81%;z-index:4}
+.flower-3{--tilt:1deg;--flower-scale:1.16;--petal-a:#ffe0d8;--petal-b:#f38fa8;--petal-c:#a84970;left:50%;height:89%;z-index:5}
+.flower-4{--tilt:22deg;--flower-scale:1.02;--petal-a:#ffb3c6;--petal-b:#dd4a7b;--petal-c:#a32d5c;left:52%;height:78%;z-index:4}
+.flower-5{--tilt:39deg;--flower-scale:.86;--petal-a:#ffc4c2;--petal-b:#ec7591;--petal-c:#ae486e;left:54%;height:63%;z-index:3}
+.flower-stem{position:absolute;top:25%;left:48%;width:5%;height:76%;background:linear-gradient(90deg,#30593d,#6c9574 48%,#3c6846);border-radius:99px;box-shadow:0 1px 4px #0b180c77;transform-origin:bottom;animation:stem-grow 1.2s var(--delay) ease-out both}
+.leaf{display:block;position:absolute;width:660%;height:17%;transform-origin:100% 100%;background:linear-gradient(145deg,#6c9d79,#2f684b 70%);border-radius:100% 0 100% 0;box-shadow:inset 0 0 0 1px #9ebda534;}
+.leaf-left{left:-620%;top:39%;transform:rotate(27deg)}
+.leaf-right{left:-14%;top:56%;transform:rotate(111deg)}
+.rose-head{position:absolute;top:0;left:50%;width:100%;aspect-ratio:1;transform-origin:center;transform:translateX(-50%) scale(var(--flower-scale));animation:rose-bloom 1.6s calc(var(--delay) + .25s) cubic-bezier(.2,.7,.3,1.1) both}
+.rose-petal,.rose-inner,.rose-core{position:absolute;display:block;box-shadow:inset 0 0 10px #fff1e124,0 1px 6px #53122a25}
+.rose-petal{left:20%;top:1%;width:60%;height:62%;border-radius:58% 52% 56% 49%;transform-origin:50% 81%;transform:rotate(var(--angle));background:radial-gradient(ellipse at 42% 20%,var(--petal-a) 4%,var(--petal-b) 52%,var(--petal-c) 94%);animation:petal-open 1.7s calc(var(--delay) + var(--petal-delay) + .4s) ease-out both}
+.rose-inner{left:29%;top:18%;width:42%;height:48%;border-radius:64% 52% 59% 46%;transform-origin:50% 72%;transform:rotate(var(--angle));background:radial-gradient(ellipse at 45% 12%,var(--petal-a),var(--petal-b) 60%,var(--petal-c));box-shadow:inset 0 0 6px #ffe3df44,0 1px 5px #852a5260}
+.rose-core{width:24%;height:25%;left:38%;top:38%;transform:rotate(-24deg);background:radial-gradient(circle at 28% 15%,var(--petal-a),var(--petal-b) 62%,var(--petal-c));border-radius:58% 35% 54% 40%;box-shadow:inset -3px -4px 8px #6220454f}
+.ribbon{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;z-index:7;animation:ribbon-in .8s 1.9s ease-out both}
+.ribbon i{display:block;width:55px;height:28px;background:linear-gradient(135deg,#ba4f73,#e9a0b7);border-radius:64% 16% 62% 19%;transform:rotate(-17deg);box-shadow:0 1px 5px #460f2644}
+.ribbon i:last-child{transform:rotate(17deg) scaleX(-1)}
+.ribbon b{display:flex;align-items:center;justify-content:center;width:32px;height:34px;font-size:13px;color:#ffe9e1;border-radius:10px;background:linear-gradient(135deg,#e59cb6,#b34b75);box-shadow:0 3px 8px #4d183744;z-index:2}
+.bouquet-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:16px;font-weight:600;letter-spacing:.02em;color:#f2c2cb;white-space:nowrap;text-align:center;direction:rtl;animation:gate-enter 1.1s 1.1s both}
+.gate-stars{pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden}
+.gate-stars span{position:absolute;font:22px Georgia,serif;color:#f0a8c2;opacity:0;animation:gate-float 7s linear infinite;bottom:-15%;text-shadow:0 0 15px #ed91b9}
+.gate-stars span:nth-child(1){left:8%;animation-delay:.3s;font-size:13px}.gate-stars span:nth-child(2){left:29%;animation-delay:2s;font-size:23px}.gate-stars span:nth-child(3){left:48%;animation-delay:4.6s;font-size:12px}.gate-stars span:nth-child(4){right:17%;animation-delay:1.1s;font-size:17px}.gate-stars span:nth-child(5){right:30%;animation-delay:5.1s;font-size:27px}.gate-stars span:nth-child(6){right:5%;animation-delay:3.4s;font-size:14px}
+.gift-gate.ready .gate-status{color:#ffb3ca;font-weight:bold}.gift-gate.ready .gate-countdown>div{border-color:#fba9c55f}
+.gift-gate.ready .gate-button{animation:gift-pulse 2s infinite}
+@keyframes gate-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stem-grow{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes rose-bloom{from{opacity:0;transform:translateX(-50%) scale(.08) rotate(-25deg)}55%{opacity:1}to{opacity:1;transform:translateX(-50%) scale(var(--flower-scale)) rotate(0)}}
+@keyframes petal-open{from{transform:rotate(var(--angle)) scale(.48);opacity:0}to{transform:rotate(var(--angle)) scale(1);opacity:1}}
+@keyframes ribbon-in{from{opacity:0;transform:translateX(-50%) scale(.5)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes bouquet-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@keyframes halo-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes gate-float{0%{opacity:0;transform:translateY(0) rotate(-14deg)}12%{opacity:.52}70%{opacity:.22}100%{opacity:0;transform:translateY(-125svh) rotate(25deg)}}
+@keyframes gift-pulse{0%,100%{box-shadow:0 11px 45px #d76d9960}50%{box-shadow:0 11px 60px #f9a1c6ae}}
+@media(max-width:760px){
+ .gift-gate{padding:55px 22px 35px;min-height:100svh;align-items:flex-start}
+ .gate-brand{top:17px;inset-inline-start:21px;font-size:19px}
+ .gate-inner{grid-template-columns:1fr;gap:20px;max-width:520px}
+ .gate-art{height:clamp(228px,60vw,300px);width:clamp(240px,73vw,320px);margin:auto}
+ .bouquet-label{font-size:14px}
+ .gate-copy{text-align:center;width:100%}
+ .gate-date{text-align:center;margin-bottom:13px;font-size:10px;letter-spacing:.1em}
+ .gate-copy h1{font-size:clamp(42px,10.5vw,59px);margin-bottom:15px}
+ .gate-note{font-size:17px;line-height:1.8;margin:0 auto 20px;max-width:400px}
+ .gate-countdown{gap:8px}
+ .gate-countdown>div{padding:12px 3px;gap:7px;border-radius:12px}
+ .gate-countdown strong{font-size:clamp(28px,8.1vw,40px)}
+ .gate-countdown span{font-size:13px}
+ .gate-status{margin:12px 0 17px;font-size:13px}
+ .gate-button{min-height:49px;font-size:16px;padding:12px 23px}
+ .gate-signature{margin:13px 0 0;font-size:14px}
+ .ribbon i{width:40px;height:20px}.ribbon b{width:26px;height:27px}
+}
+@media(prefers-reduced-motion:reduce){.gift-gate *, .gift-gate *::before,.gift-gate *::after{animation:none!important;transition:none!important}.gate-stars{display:none}}
